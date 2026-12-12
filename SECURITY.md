@@ -1,0 +1,2 @@
+# Security
+The Python server is for local demonstration only. For public deployment use a static host with HTTPS, rate limiting and upstream DDoS mitigation. Do not publish secrets or student records. Browser storage is local, not encrypted or synchronized. Confirm consent before publishing team contact details. Report vulnerabilities to the team privately. No guarantee of complete attack resistance.
