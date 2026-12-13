@@ -6,7 +6,7 @@ from time import monotonic
 from urllib.parse import urlsplit
 import os
 ROOT=Path(__file__).resolve().parent
-ALLOWED={p.name for p in ROOT.glob('*.html')}|{'app.js','theme.js','im.css','presentation.pdf'}
+ALLOWED={p.name for p in ROOT.glob('*.html')}|{'app.js','theme.js','im.css','presentation.pdf','impact-light.pptx','impact-dark.pptx'}
 CSP="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT),**kwargs)
