@@ -6,14 +6,14 @@ from time import monotonic
 from urllib.parse import urlsplit
 import os
 ROOT=Path(__file__).resolve().parent
-ALLOWED={p.name for p in ROOT.glob('*.html')}|{'app.js','theme.js','im.css','presentation.pdf','impact-light.pptx','impact-dark.pptx'}
+ALLOWED={p.name for p in ROOT.glob('*.html')}|{'app.js','theme.js','im.css','presentation.pdf','interview-logs.pdf','impact-light.pptx','impact-dark.pptx'}
 CSP="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT),**kwargs)
     def setup(self):
         self.request.settimeout(8); super().setup()
     def end_headers(self):
-        for k,v in {'Content-Security-Policy':CSP,'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Cache-Control':'public, max-age=300'}.items(): self.send_header(k,v)
+        for k,v in {'Content-Security-Policy':CSP,'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Cache-Control':'no-cache'}.items(): self.send_header(k,v)
         super().end_headers()
     def allowed(self):
         path=urlsplit(self.path).path
@@ -47,4 +47,6 @@ class Server(ThreadingHTTPServer):
         try: super().process_request_thread(*args)
         finally: self.slots.release()
 if __name__=='__main__':
-    Server(('127.0.0.1',int(os.environ.get('PORT',8000))),Handler).serve_forever()
+    port=int(os.environ.get('PORT',8000))
+    print(f'IMPACT: http://localhost:{port}',flush=True)
+    Server(('127.0.0.1',port),Handler).serve_forever()

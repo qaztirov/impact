@@ -51,3 +51,12 @@ Python-сервер предназначен для локальной демо�
 
 ### Презентации
 На странице «О нас» доступны оригинальные PowerPoint-файлы `impact-light.pptx` и `impact-dark.pptx`, а также прежняя PDF-версия.
+
+## 4.3 — iteration from user testing
+- Clubs and trial opportunities included in matching; short project experience is an inquiry, not a confirmed placement.
+- Addresses where sourced; photo/map links open 2GIS search, not embedded photographs. Unverified addresses are explicitly marked.
+- Self-reported sending status per institution and goal; no delivery receipt. Support and anonymized testing journal included.
+- Sources: https://egov.kz/cms/ru/articles/university_degree/2Fvusi_rk ; https://shakarim.university/ru/university/contacts ; https://www.gov.kz/article/707?lang=ru ; https://kolledzhi.kz/kolledzh-semej.html ; https://www.gov.kz/org/abay-semey/documents/details/1086072?lang=ru ; https://gsmk.edu.kz/o-kolledzhe/kontakty.html ; https://abai-it.kz/ ; https://yandex.kz/maps/ru/org/balalar_men_jastar_shy_armashylyq_sara_y/1318069008/ ; https://www.instagram.com/roboteh_semey/ . Confirm current terms with providers.
+
+## 4.4 — исправление загрузки
+Распакуйте весь архив. Запустите `python inpa.py` из папки проекта. Для Windows также доступен START.bat. При обновлении сайта нажмите Ctrl+F5. Добавлены восстановление старых настроек, версии ресурсов и настройки кеша Vercel.
