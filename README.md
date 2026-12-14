@@ -24,6 +24,7 @@ https://impact-mocha.vercel.app
 git clone [https://github.com/qaztirov/impact](https://github.com/qaztirov/impact)
 cd <папка_проекта>
 python inpa.py
+```
 
 
 # IMPACT 2.0 — Семей
